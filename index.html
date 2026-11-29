@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wni smp - Minecraft Server</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080c10;
+  --card: #111820;
+  --card2: #151e27;
+  --green: #56e39b;
+  --text: #f3f6f8;
+  --muted: #8997a5;
+  --border: rgba(255,255,255,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,12,16,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.login-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 9px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 75px 0 45px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  background: rgba(86,227,155,.09);
+  border: 1px solid rgba(86,227,155,.2);
+  border-radius: 30px;
+  padding: 8px 13px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 520px;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn {
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #06140d;
+  border: none;
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: white;
+}
+
+/* SERVER CARD */
+
+.server-card {
+  background: linear-gradient(145deg,#17232d,#0d1319);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.server-card:before {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(86,227,155,.07);
+  filter: blur(80px);
+  right: -50px;
+  top: -30px;
+}
+
+.server-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.server-name {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.online {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f5c451;
+}
+
+.online.is-online {
+  color: #56e39b;
+}
+
+.online.is-offline {
+  color: #ff6262;
+}
+
+.online.is-error {
+  color: #f5c451;
+}
+
+.server-ip {
+  margin-top: 25px;
+  background: #080c10;
+  padding: 17px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.server-ip small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.server-ip strong {
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.copy {
+  background: var(--green);
+  border: none;
+  color: #06140d;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.stat {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 10px;
+}
+
+.stat small {
+  color: var(--muted);
+  display: block;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.stat strong {
+  font-size: 16px;
+}
+
+/* SECTION */
+
+section {
+  padding: 35px 0;
+}
+
+.section-title {
+  margin-bottom: 22px;
+}
+
+.section-title h2 {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.feature {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  transition: .2s;
+}
+
+.feature:hover {
+  transform: translateY(-3px);
+  border-color: rgba(86,227,155,.3);
+}
+
+.feature-icon {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* MAP MOCK */
+
+.map-box {
+  height: 280px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(86,227,155,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(86,227,155,.035) 1px,transparent 1px),
+    #101a19;
+  background-size: 30px 30px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.map-label {
+  background: rgba(8,12,16,.8);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 22px;
+  text-align: center;
+}
+
+.map-label strong {
+  color: var(--green);
+}
+
+.map-label p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+/* LEADERBOARD */
+
+.player-list {
+  display: grid;
+  gap: 10px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank {
+  background: var(--card2);
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.player small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.coin {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 45px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:500px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-inner {
+    min-height: 60px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .login-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .stats {
+    gap: 6px;
+  }
+
+  .stat strong {
+    font-size: 14px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">wni<span>SMP</span></div>
+
+    <div class="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#map">Map</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#panduan">Panduan</a>
+    </div>
+
+    <button class="login-btn" onclick="alert('Login akan dibuat di versi berikutnya!')">
+      Masuk Akun
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+
+<div class="container hero" id="home">
+  <div class="hero-grid">
+
+    <div>
+      <div class="badge">
+        <span class="dot"></span>
+        Minecraft Bedrock Survival
+      </div>
+
+      <h1>Petualangan<br><span>Dimulai Di Sini.</span></h1>
+
+      <p>
+        Jelajahi dunia survival, bangun kerajaanmu, kumpulkan kekayaan,
+        bertemu pemain lain dan jadilah legenda di server kami.
+      </p>
+
+      <div class="buttons">
+        <a href="#panduan" class="btn btn-primary">Cara Bergabung →</a>
+        <a href="#fitur" class="btn btn-secondary">Jelajahi Server</a>
+      </div>
+    </div>
+
+    <div class="server-card">
+      <div class="server-top">
+        <div class="server-name"> wni smp SERVER</div>
+        <div class="online" id="serverStatus">● MEMERIKSA...</div>
+      </div>
+
+      <div class="server-ip">
+        <div>
+          <small>SERVER ADDRESS</small>
+          <strong id="serverIP">prem-1.aerocloud.id</strong>
+        </div>
+
+        
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>PLAYER ONLINE</small>
+          <strong id="playerCount">24 / 100</strong>
+        </div>
+
+        <div class="stat">
+          <small>LATENCY</small>
+          <strong>32 ms</strong>
+        </div>
+
+        <div class="stat">
+          <small>VERSION</small>
+          <strong id="serverVersion">-</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURES -->
+
+<section id="fitur">
+  <div class="container">
+    <div class="section-title">
+      <h2>Fitur Server</h2>
+      <p>Pengalaman survival yang lebih seru.</p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">🛡️</div>
+        <h3>Claim & Proteksi</h3>
+        <p>Lindungi rumah, chest dan bangunanmu dari pemain lain.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">💰</div>
+        <h3>Ekonomi Server</h3>
+        <p>Kumpulkan coin, jual hasil farming dan bangun kekayaan.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⚔️</div>
+        <h3>Boss & Event</h3>
+        <p>Ikuti event server dan lawan boss untuk mendapatkan reward.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🏪</div>
+        <h3>Player Market</h3>
+        <p>Jual beli item dan material dengan pemain lainnya.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🌎</div>
+        <h3>Survival World</h3>
+        <p>Jelajahi dunia luas, mining, farming dan bangun base.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">👥</div>
+        <h3>Komunitas</h3>
+        <p>Main bersama teman dan bangun komunitas survival.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+
+<section id="map">
+  <div class="container">
+    <div class="section-title">
+      <h2>Live World Map</h2>
+      <p>Preview peta dunia server.</p>
+    </div>
+
+    <div class="map-box">
+      <div class="map-label">
+        🗺️<br>
+        <strong>WORLD MAP</strong>
+        <p>Map realtime akan diintegrasikan nanti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+
+<section id="leaderboard">
+  <div class="container">
+    <div class="section-title">
+      <h2>Top Players</h2>
+      <p>Leaderboard sementara (data contoh).</p>
+    </div>
+
+    <div class="player-list">
+
+      <div class="player">
+        <div class="player-left">
+          <div class="rank">#1</div>
+          <div>
+            <strong>PlayerLegend</strong>
+            <small>Master Miner</small>
+          </div>
+        </div>
+        <div class="coin">125.000 Coin</div>
+      </div>
+
+      <div class="player">
+        <div class="player-left">
+          <div class="rank">#2</div>
+          <div>
+            <strong>StevePro</strong>
+            <small>Master Farmer</small>
+          </div>
+        </div>
+        <div class="coin">98.500 Coin</div>
+      </div>
+
+      <div class="player">
+        <div class="player-left">
+          <div class="rank">#3</div>
+          <div>
+            <strong>AlexCraft</strong>
+            <small>Master Hunter</small>
+          </div>
+        </div>
+        <div class="coin">76.000 Coin</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+
+<section id="panduan">
+  <div class="container">
+    <div class="section-title">
+      <h2>Cara Bergabung</h2>
+      <p>Mulai petualanganmu dalam beberapa langkah.</p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">1️⃣</div>
+        <h3>Buka Minecraft</h3>
+        <p>Gunakan Minecraft Bedrock versi yang didukung server.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">2️⃣</div>
+        <h3>Add Server</h3>
+        <p>Masuk menu Play lalu tab Servers dan tambahkan server.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">3️⃣</div>
+        <h3>Join & Bermain</h3>
+        <p>Masukkan IP dan port lalu mulai survival bersama teman.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 wni smp — Minecraft Server</div>
+    <div>Made for Minecraft Community ❤️</div>
+  </div>
+</footer>
+
+
+<script>
+// GANTI DENGAN IP SERVER BEDROCK LU
+const IP = "prem-1.aerocloud.id";
+const PORT = "25627";
+
+// IP + PORT
+const ADDRESS = IP + ":" + PORT;
+  document.getElementById("serverIP").textContent = ADDRESS;
+
+// Tombol COPY IP
+async function copyIP() {
+  const btn = document.querySelector(".copy");
+  const ipBox = document.querySelector(".server-ip");
+
+  let info = document.getElementById("copyStatusText");
+  if (!info && ipBox) {
+    info = document.createElement("small");
+    info.id = "copyStatusText";
+    info.style.marginTop = "8px";
+    info.style.display = "block";
+    ipBox.insertAdjacentElement("afterend", info);
+  }
+
+  const setFeedback = (msg, ok = true) => {
+    if (btn) {
+      const oldText = btn.textContent;
+      btn.textContent = ok ? "COPIED!" : "SALIN";
+      setTimeout(() => {
+        btn.textContent = oldText;
+      }, 1500);
+    }
+    if (info) {
+      info.textContent = msg;
+      info.style.color = ok ? "#56e39b" : "#f5c451";
+    }
+  };
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(ADDRESS);
+      setFeedback("Alamat server tersalin: " + ADDRESS, true);
+      return;
+    }
+  } catch (err) {
+    // Lanjut ke cara cadangan di bawah
+  }
+
+  // Cara cadangan: pilih teks di elemen #serverIP biar gampang di-copy manual
+  const ipEl = document.getElementById("serverIP");
+  if (ipEl) {
+    const range = document.createRange();
+    range.selectNodeContents(ipEl);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+  setFeedback("Clipboard diblokir browser — tahan teks IP di atas lalu pilih Salin.", false);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const copyBtn = document.querySelector(".copy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", copyIP);
+  }
+});
+
+
+// Cek status Minecraft Bedrock
+async function checkServer() {
+  const status = document.getElementById("serverStatus");
+  const players = document.getElementById("playerCount");
+  const version = document.getElementById("serverVersion");
+
+  try {
+    const url = "https://api.mcsrvstat.us/3/" + encodeURIComponent(ADDRESS);
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (data.online) {
+      status.textContent = "● ONLINE";
+      status.className = "online is-online";
+
+      players.textContent =
+        (data.players?.online ?? 0) + " / " + (data.players?.max ?? 0);
+
+      version.textContent = data.version
+        ? `${data.version} + Geyser`
+        : "Paper + Geyser";
+    } else {
+      status.textContent = "● OFFLINE";
+      status.className = "online is-offline";
+
+      players.textContent = "0 / 0";
+      version.textContent = "-";
+    }
+  } catch (error) {
+    status.textContent = "● GAGAL CEK";
+    status.className = "online is-error";
+
+    players.textContent = "-";
+    version.textContent = "-";
+  }
+}
+
+
+// Jalankan saat website dibuka
+checkServer();
+
+// Periksa ulang setiap 60 detik
+setInterval(checkServer, 60000);
+</script>
