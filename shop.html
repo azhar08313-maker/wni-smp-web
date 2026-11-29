@@ -4,158 +4,537 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WNISMP SHOP</title>
+<title>Rank Shop - WNI SMP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#080c10;
-  --card:#111820;
-  --green:#56e39b;
-  --text:#f3f6f8;
-  --muted:#8997a5;
+  
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,.8);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+.modal.active {
+  display: flex;
 }
 
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+.modal-content {
+  width: 100%;
+  max-width: 380px;
+  background: #111820;
+  border: 1px solid rgba(86,227,155,.25);
+  border-radius: 20px;
+  padding: 25px 20px;
+  text-align: center;
+  position: relative;
+  animation: popup .2s ease;
 }
 
-.container {
-  width:min(1100px,92%);
-  margin:auto;
-}
-
-nav {
-  background:#080c10;
-  border-bottom:1px solid #26313b;
-  padding:20px 0;
-}
-
-.nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo {
-  font-size:22px;
-  font-weight:bold;
-}
-
-.logo span {
-  color:var(--green);
-}
-
-nav a {
-  color:var(--green);
-  text-decoration:none;
-}
-
-.hero {
-  text-align:center;
-  padding:55px 0 35px;
-}
-
-.hero h1 {
-  font-size:38px;
-  color:var(--green);
-}
-
-.hero p {
-  color:var(--muted);
-  margin-top:12px;
-}
-
-.shop {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  padding-bottom:40px;
-}
-
-.card {
-  background:var(--card);
-  border:1px solid #26313b;
-  border-radius:15px;
-  padding:22px;
-}
-
-.card:hover {
-  border-color:var(--green);
-}
-
-.card h2 {
-  margin:12px 0;
-}
-
-.price {
-  color:var(--green);
-  font-size:25px;
-  font-weight:bold;
-  margin:15px 0;
-}
-
-ul {
-  list-style:none;
-  margin-bottom:20px;
-}
-
-li {
-  color:var(--muted);
-  font-size:13px;
-  margin:10px 0;
-}
-
-li:before {
-  content:"✓ ";
-  color:var(--green);
-}
-
-.buy {
-  display:block;
-  text-align:center;
-  background:var(--green);
-  color:#06140d;
-  padding:12px;
-  border-radius:8px;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-.buy:hover {
-  opacity:.8;
-}
-
-.tag {
-  color:var(--green);
-  font-size:11px;
-  font-weight:bold;
-}
-
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  border-top:1px solid #26313b;
-  font-size:12px;
-}
-
-@media(max-width:750px) {
-  .shop {
-    grid-template-columns:repeat(2,1fr);
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
-@media(max-width:500px) {
-  .shop {
-    grid-template-columns:1fr;
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #8997a5;
+  font-size: 27px;
+}
+
+.modal-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.modal-badge {
+  color: #56e39b;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.modal-content h2 {
+  font-size: 25px;
+  color: #56e39b;
+}
+
+.modal-content h1 {
+  font-size: 30px;
+  margin: 8px 0;
+  letter-spacing: -1px;
+}
+
+.modal-line {
+  height: 1px;
+  background: rgba(255,255,255,.08);
+  margin: 18px 0;
+}
+
+.modal-content p {
+  color: #8997a5;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.modal-detail {
+  display: flex;
+  justify-content: space-between;
+  background: #080c10;
+  padding: 13px;
+  border-radius: 9px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.modal-detail span {
+  color: #8997a5;
+}
+
+.whatsapp-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #56e39b;
+  color: #06140d;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.cancel-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background: #1a242d;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+}
+
+.modal-content small {
+  display: block;
+  margin-top: 16px;
+  color: #65727e;
+  font-size: 9px;
+}
+
+:root {
+  --bg: #080c10;
+  --card: #111820;
+  --green: #56e39b;
+  --text: #f3f6f8;
+  --muted: #8997a5;
+  --border: rgba(255,255,255,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,12,16,.95);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: .2s;
+}
+
+.nav-btn:hover {
+  border-color: var(--green);
+}
+
+.nav-btn.primary {
+  background: var(--green);
+  color: #06140d;
+  border: none;
+}
+
+/* HERO */
+
+.hero {
+  padding: 55px 0 35px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: rgba(86,227,155,.09);
+  border: 1px solid rgba(86,227,155,.2);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-bottom: 18px;
+}
+
+h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 600px;
+}
+
+/* RANK SECTION */
+
+.rank-section {
+  padding: 15px 0 45px;
+}
+
+.section-title {
+  margin-bottom: 22px;
+}
+
+.section-title h2 {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.rank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* RANK CARD */
+
+.rank-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.rank-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(86,227,155,.35);
+}
+
+.rank-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.rank-name {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.rank-price {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--green);
+  margin-bottom: 15px;
+}
+
+.rank-price small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.rank-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 14px;
+}
+
+.benefits {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.benefits li {
+  color: #c5ced6;
+  font-size: 12px;
+  line-height: 1.6;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.benefits li::before {
+  content: "✓";
+  color: var(--green);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.inherit {
+  background: rgba(86,227,155,.07);
+  border: 1px solid rgba(86,227,155,.12);
+  border-radius: 8px;
+  padding: 9px;
+  color: var(--green);
+  font-size: 10px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.buy-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 9px;
+  border: none;
+  background: var(--green);
+  color: #06140d;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.buy-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* SPECIAL RANKS */
+
+.rank-card.immortal {
+  border-color: rgba(86,227,155,.35);
+}
+
+.rank-card.celestial {
+  border-color: rgba(86,227,155,.45);
+}
+
+.rank-card.eternal {
+  background: linear-gradient(145deg,#172b26,#111820 65%);
+  border: 1px solid var(--green);
+  box-shadow: 0 0 25px rgba(86,227,155,.07);
+}
+
+.rank-card.eternal .rank-name {
+  color: var(--green);
+}
+
+.popular {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  padding: 5px 8px;
+  background: rgba(86,227,155,.13);
+  color: var(--green);
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* IMPORTANT INFO */
+
+.info-box {
+  margin-top: 25px;
+  padding: 19px;
+  border-radius: 15px;
+  background: rgba(86,227,155,.06);
+  border: 1px solid rgba(86,227,155,.2);
+}
+
+.info-box h3 {
+  font-size: 15px;
+  color: var(--green);
+  margin-bottom: 9px;
+}
+
+.info-box p {
+  color: #b8c4c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* TABLET */
+
+@media(max-width: 850px) {
+  .rank-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+  .nav-inner {
+    min-height: 60px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .nav-btn {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 45px 0 30px;
+  }
+
+  h1 {
+    font-size: 39px;
+    letter-spacing: -2px;
+  }
+
+  .rank-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .rank-card {
+    padding: 17px;
+  }
+
+  .rank-icon {
+    font-size: 24px;
+  }
+
+  .rank-name {
+    font-size: 18px;
+  }
+
+  .rank-price {
+    font-size: 23px;
+  }
+
+  .benefits {
+    gap: 8px;
+  }
+
+  .benefits li {
+    font-size: 12px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
   }
 }
 </style>
@@ -163,61 +542,402 @@ footer {
 
 <body>
 
+<!-- NAVBAR -->
+
 <nav>
-  <div class="container nav">
-    <div class="logo">wni<span>SMP</span> SHOP</div>
-    <a href="index.html">← Kembali ke Beranda</a>
+  <div class="container nav-inner">
+
+    <div class="logo">
+      wni<span>SMP</span>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn">← Home</a>
+      <a href="key.html" class="nav-btn primary">Sosial Media</a>
+    </div>
+
   </div>
 </nav>
 
-<div class="container">
+<main>
 
-  <div class="hero">
-    <h1>🛒 WNI SMP SHOP</h1>
-    <p>Pilih rank favoritmu dan nikmati keuntungannya!</p>
+<!-- HERO -->
+
+<div class="container hero">
+
+  <div class="badge">
+    <span class="dot"></span>
+    WNI SMP Rank Shop
   </div>
 
-  <div class="shop" id="shop"></div>
+  <h1>
+    Upgrade Rank<br>
+    <span>Jadilah Legenda.</span>
+  </h1>
+
+  <p>
+    Dapatkan keuntungan eksklusif dengan membeli rank.
+  </p>
 
 </div>
 
+<!-- RANKS -->
+
+<section class="rank-section">
+<div class="container">
+
+  <div class="section-title">
+    <h2>🔥 Pilihan Rank</h2>
+    <p>Pilih rank sesuai kebutuhan dan gaya bermainmu.</p>
+  </div>
+
+  <div class="rank-grid">
+
+    <!-- VIP -->
+
+    <div class="rank-card">
+      <div class="rank-icon">⭐</div>
+      <div class="rank-name">VIP</div>
+      <div class="rank-price">Rp5.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>2 home</li>
+        <li>300 claim block</li>
+        <li>Bonus $5.000</li>
+        <li>/hat</li>
+        <li>Kit mingguan</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('VIP', 'Rp5.000')">
+        BELI VIP
+      </button>
+    </div>
+
+    <!-- ELITE -->
+
+    <div class="rank-card">
+      <div class="rank-icon">💎</div>
+      <div class="rank-name">ELITE</div>
+      <div class="rank-price">Rp12.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>3 home</li>
+        <li>600 claim block</li>
+        <li>Bonus $15.000</li>
+        <li>Fly 10 menit</li>
+        <li>/craft</li>
+        <li>Warna chat</li>
+        <li>Semua benefit VIP</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('ELITE', 'Rp12.000')">
+        BELI ELITE
+      </button>
+    </div>
+
+    <!-- EPIC -->
+
+    <div class="rank-card">
+      <div class="rank-icon">🔥</div>
+      <div class="rank-name">EPIC</div>
+      <div class="rank-price">Rp25.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>5 home</li>
+        <li>1.000 claim block</li>
+        <li>Bonus $30.000</li>
+        <li>Fly 20 menit</li>
+        <li>/ec (Ender Chest di mana saja)</li>
+        <li>Bonus uang harian</li>
+        <li>Semua benefit VIP & Elite</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('EPIC', 'Rp25.000')">
+        BELI EPIC
+      </button>
+    </div>
+
+    <!-- LEGEND -->
+
+    <div class="rank-card">
+      <div class="rank-icon">👑</div>
+      <div class="rank-name">LEGEND</div>
+      <div class="rank-price">Rp40.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>7 home</li>
+        <li>1.500 claim block</li>
+        <li>Bonus $50.000</li>
+        <li>Fly 30 menit</li>
+        <li>/nick (ganti nama)</li>
+        <li>Kit mingguan besar</li>
+        <li>Semua benefit rank di bawahnya</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('LEGEND', 'Rp40.000')">
+        BELI LEGEND
+      </button>
+    </div>
+
+    <!-- MYTHIC -->
+
+    <div class="rank-card">
+      <div class="rank-icon">🏆</div>
+      <div class="rank-name">MYTHIC</div>
+      <div class="rank-price">Rp65.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>10 home</li>
+        <li>2.000 claim block</li>
+        <li>Bonus $80.000</li>
+        <li>Fly 40 menit</li>
+        <li>/anvil</li>
+        <li>Semua benefit rank di bawahnya</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('MYTHIC', 'Rp65.000')">
+        BELI MYTHIC
+      </button>
+    </div>
+
+    <!-- DIVINE -->
+
+    <div class="rank-card">
+      <div class="rank-icon">💫</div>
+      <div class="rank-name">DIVINE</div>
+      <div class="rank-price">Rp85.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>12 home</li>
+        <li>2.250 claim block</li>
+        <li>Bonus $110.000</li>
+        <li>Fly 50 menit</li>
+        <li>/ptime & /pweather</li>
+        <li>Semua benefit rank di bawahnya</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('DIVINE', 'Rp85.000')">
+        BELI DIVINE
+      </button>
+    </div>
+
+    <!-- IMMORTAL -->
+
+    <div class="rank-card immortal">
+      <div class="rank-icon">💀</div>
+      <div class="rank-name">IMMORTAL</div>
+      <div class="rank-price">Rp100.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>15 home</li>
+        <li>2.500 claim block</li>
+        <li>Bonus $150.000</li>
+        <li>Fly 60 menit tanpa cooldown</li>
+        <li>/back (termasuk ke tempat mati)</li>
+        <li>Kit eksklusif</li>
+        <li>Prefix spesial</li>
+        <li>Semua benefit rank di bawahnya</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('IMMORTAL', 'Rp100.000')">
+        BELI IMMORTAL
+      </button>
+    </div>
+
+    <!-- CELESTIAL -->
+
+    <div class="rank-card celestial">
+      <span class="popular">SPECIAL RANK</span>
+      <div class="rank-icon">🌌</div>
+      <div class="rank-name">CELESTIAL</div>
+      <div class="rank-price">Rp135.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>20 home</li>
+        <li>3.500 claim block</li>
+        <li>Bonus $210.000</li>
+        <li>Fly 90 menit tanpa cooldown</li>
+        <li>/feed (isi lapar instan)</li>
+        <li>/repair (perbaiki item di tangan)</li>
+        <li>/condense & /trash</li>
+        <li>Kit Celestial eksklusif</li>
+        <li>Semua benefit rank di bawahnya</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('CELESTIAL', 'Rp135.000')">
+        BELI CELESTIAL
+      </button>
+    </div>
+
+    <!-- ETERNAL -->
+
+    <div class="rank-card eternal">
+      <span class="popular">TOP RANK</span>
+      <div class="rank-icon">⚜️</div>
+      <div class="rank-name">ETERNAL</div>
+      <div class="rank-price">Rp175.000</div>
+      <div class="rank-divider"></div>
+
+      <ul class="benefits">
+        <li>30 home</li>
+        <li>5.000 claim block</li>
+        <li>Bonus $280.000</li>
+        <li>Fly Unlimited (tanpa batas waktu)</li>
+        <li>/heal (pulihkan darah & lapar)</li>
+        <li>/repair all (armor & inventory)</li>
+        <li>/stonecutter</li>
+        <li>/loom & /smithingtable</li>
+        <li>Kit Eternal Ultimate</li>
+        <li>Prefix Top Rank</li>
+        <li>Semua benefit seluruh rank!</li>
+      </ul>
+
+      <button class="buy-btn" onclick="buyRank('ETERNAL', 'Rp175.000')">
+        BELI ETERNAL
+      </button>
+    </div>
+
+  </div>
+
+  <!-- IMPORTANT -->
+
+  <div class="info-box">
+    <h3>💡 Informasi Pembelian</h3>
+    <p>
+      Beli rank yang lebih tinggi sudah otomatis termasuk
+      semua benefit rank di bawahnya.
+      <br><br>
+      Contoh: beli ETERNAL = mendapatkan semua benefit
+      VIP sampai CELESTIAL + ETERNAL.
+      <br><br>
+      Trima Kasih!
+    </p>
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
 <footer>
-  © 2026 WNI SMP — Minecraft Server
+  <div class="container footer-inner">
+    <div>© 2026 wni SMP — Minecraft Server</div>
+    <div>Official Rank Shop WNI SMP</div>
+  </div>
 </footer>
 
 <script>
-const nomorAdmin = "6285139661499";
 
-const ranks = [
-  ["VIP","5.000",["2 Home","300 Claim Block","Bonus $5.000","/hat","Kit mingguan"]],
-  ["ELITE","12.000",["3 Home","600 Claim Block","Bonus $15.000","/craft","Semua benefit VIP"]],
-  ["EPIC","25.000",["5 Home","1.000 Claim Block","Bonus $30.000","/ec","Semua benefit ELITE"]],
-  ["LEGEND","40.000",["7 Home","1.500 Claim Block","Bonus $50.000","/nick","Semua benefit EPIC"]],
-  ["MYTHIC","65.000",["10 Home","2.000 Claim Block","Bonus $80.000","/anvil","Semua benefit LEGEND"]],
-  ["DIVINE","85.000",["12 Home","2.250 Claim Block","Bonus $110.000","/ptime","Semua benefit MYTHIC"]],
-  ["IMMORTAL","100.000",["15 Home","2.500 Claim Block","Bonus $150.000","/back","Semua benefit DIVINE"]],
-  ["CELESTIAL","135.000",["20 Home","3.500 Claim Block","Bonus $210.000","/feed","Semua benefit IMMORTAL"]],
-  ["ETERNAL","175.000",["30 Home","5.000 Claim Block","Bonus $280.000","Fly Unlimited","Semua benefit CELESTIAL"]]
-];
+// Tombol pembelian rank
+// Ganti fungsi ini jika link WhatsApp admin sudah tersedia.
 
-document.getElementById("shop").innerHTML =
-ranks.map((rank,i) => `
-  <div class="card">
-    <span class="tag">RANK ${i+1}</span>
-    <h2>${rank[0]}</h2>
-    <div class="price">Rp${rank[1]}</div>
-    <ul>
-      ${rank[2].map(item => `<li>${item}</li>`).join("")}
-    </ul>
-    <a class="buy"
-       href="https://wa.me/${nomorAdmin}?text=${encodeURIComponent("Halo Admin WNISMP, saya mau beli rank "+rank[0]+" seharga Rp"+rank[1]+". Nama Minecraft saya: ")}"
-       target="_blank">
-       BELI SEKARANG
-    </a>
-  </div>
-`).join("");
+
+// NOMOR WHATSAPP ADMIN
+// GANTI DENGAN NOMOR ADMIN LU
+const ADMIN_WA = "+62 851-3966-1499";
+
+let selectedRank = "";
+let selectedPrice = "";
+
+function buyRank(rank, price) {
+  selectedRank = rank;
+  selectedPrice = price;
+
+  document.getElementById("modalRank").textContent = rank;
+  document.getElementById("modalPrice").textContent = price;
+
+  document.getElementById("detailRank").textContent = rank;
+  document.getElementById("detailPrice").textContent = price;
+
+  document.getElementById("buyModal").classList.add("active");
+}
+
+function closeBuyModal() {
+  document.getElementById("buyModal").classList.remove("active");
+}
+
+function continueWhatsApp() {
+  if (ADMIN_WA === "628xxxxxxxxxx") {
+    alert("Nomor WhatsApp admin belum diatur!");
+    return;
+  }
+
+  const message =
+    "Halo Admin WNI SMP! 👋\n\n" +
+    "Saya ingin membeli rank:\n" +
+    "Rank: " + selectedRank + "\n" +
+    "Harga: " + selectedPrice + "\n\n" +
+    "Mohon informasi pembayaran dan proses pembeliannya.\n\n" +
+    "Terima kasih!";
+
+  const url =
+    "https://wa.me/" + ADMIN_WA +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+
+  closeBuyModal();
+}
+
+// Tutup popup jika klik bagian luar
+document.getElementById("buyModal").addEventListener("click", function(e) {
+  if (e.target === this) {
+    closeBuyModal();
+  }
+});
+
+
 </script>
+
+
+<div class="modal" id="buyModal">
+  <div class="modal-content">
+
+    <button class="close-modal" onclick="closeBuyModal()">×</button>
+
+    <div class="modal-icon">🛒</div>
+
+    <div class="modal-badge">KONFIRMASI PEMBELIAN</div>
+
+    <h2 id="modalRank">ETERNAL</h2>
+    <h1 id="modalPrice">Rp175.000</h1>
+
+    <div class="modal-line"></div>
+
+    <p>Pastikan pilihan rank kamu sudah benar.</p>
+
+    <div class="modal-detail">
+      <span>Produk</span>
+      <strong id="detailRank">ETERNAL</strong>
+    </div>
+
+    <div class="modal-detail">
+      <span>Total Harga</span>
+      <strong id="detailPrice">Rp175.000</strong>
+    </div>
+
+    <button class="whatsapp-btn" onclick="continueWhatsApp()">
+      LANJUTKAN KE WHATSAPP ↗
+    </button>
+
+    <button class="cancel-btn" onclick="closeBuyModal()">
+      BATAL
+    </button>
+
+    <small>WNI SMP OFFICIAL STORE</small>
+
+  </div>
+</div>
 
 </body>
 </html>
-
