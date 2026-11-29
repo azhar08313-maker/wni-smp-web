@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -191,12 +190,14 @@ nav {
   filter: blur(80px);
   right: -50px;
   top: -30px;
+  pointer-events: none;
 }
 
 .server-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 
 .server-name {
@@ -225,13 +226,21 @@ nav {
 .server-ip {
   margin-top: 25px;
   background: #080c10;
-  padding: 17px;
+  padding: 15px 16px;
   border-radius: 12px;
   border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.server-ip > div {
+  min-width: 0;
+  flex: 1 1 170px;
 }
 
 .server-ip small {
@@ -243,15 +252,18 @@ nav {
 .server-ip strong {
   font-size: 14px;
   word-break: break-word;
+  display: block;
 }
 
 .copy {
   background: var(--green);
   border: none;
   color: #06140d;
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: 8px;
   font-weight: 800;
+  font-size: 12px;
+  flex-shrink: 0;
 }
 
 .stats {
@@ -541,10 +553,10 @@ footer {
       <div class="server-ip">
         <div>
           <small>SERVER ADDRESS</small>
-          <strong id="serverIP">prem-1.aerocloud.id</strong>
+          <strong id="serverIP">prem-1.aerocloud.id:25627</strong>
         </div>
 
-        
+        <button type="button" class="copy">COPY</button>
       </div>
 
       <div class="stats">
@@ -728,7 +740,6 @@ footer {
   </div>
 </footer>
 
-
 <script>
 // GANTI DENGAN IP SERVER BEDROCK LU
 const IP = "prem-1.aerocloud.id";
@@ -736,7 +747,7 @@ const PORT = "25627";
 
 // IP + PORT
 const ADDRESS = IP + ":" + PORT;
-  document.getElementById("serverIP").textContent = ADDRESS;
+document.getElementById("serverIP").textContent = ADDRESS;
 
 // Tombol COPY IP
 async function copyIP() {
@@ -749,13 +760,14 @@ async function copyIP() {
     info.id = "copyStatusText";
     info.style.marginTop = "8px";
     info.style.display = "block";
+    info.style.width = "100%";
     ipBox.insertAdjacentElement("afterend", info);
   }
 
   const setFeedback = (msg, ok = true) => {
     if (btn) {
       const oldText = btn.textContent;
-      btn.textContent = ok ? "COPIED!" : "SALIN";
+      btn.textContent = ok ? "COPIED!" : "COPY";
       setTimeout(() => {
         btn.textContent = oldText;
       }, 1500);
@@ -795,7 +807,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-
 // Cek status Minecraft Bedrock
 async function checkServer() {
   const status = document.getElementById("serverStatus");
@@ -834,10 +845,11 @@ async function checkServer() {
   }
 }
 
-
 // Jalankan saat website dibuka
 checkServer();
 
 // Periksa ulang setiap 60 detik
 setInterval(checkServer, 60000);
 </script>
+</body>
+</html>
