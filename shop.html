@@ -1,1 +1,223 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WNISMP SHOP</title>
+
+<style>
+:root {
+  --bg:#080c10;
+  --card:#111820;
+  --green:#56e39b;
+  --text:#f3f6f8;
+  --muted:#8997a5;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+.container {
+  width:min(1100px,92%);
+  margin:auto;
+}
+
+nav {
+  background:#080c10;
+  border-bottom:1px solid #26313b;
+  padding:20px 0;
+}
+
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:bold;
+}
+
+.logo span {
+  color:var(--green);
+}
+
+nav a {
+  color:var(--green);
+  text-decoration:none;
+}
+
+.hero {
+  text-align:center;
+  padding:55px 0 35px;
+}
+
+.hero h1 {
+  font-size:38px;
+  color:var(--green);
+}
+
+.hero p {
+  color:var(--muted);
+  margin-top:12px;
+}
+
+.shop {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  padding-bottom:40px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid #26313b;
+  border-radius:15px;
+  padding:22px;
+}
+
+.card:hover {
+  border-color:var(--green);
+}
+
+.card h2 {
+  margin:12px 0;
+}
+
+.price {
+  color:var(--green);
+  font-size:25px;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+ul {
+  list-style:none;
+  margin-bottom:20px;
+}
+
+li {
+  color:var(--muted);
+  font-size:13px;
+  margin:10px 0;
+}
+
+li:before {
+  content:"✓ ";
+  color:var(--green);
+}
+
+.buy {
+  display:block;
+  text-align:center;
+  background:var(--green);
+  color:#06140d;
+  padding:12px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.buy:hover {
+  opacity:.8;
+}
+
+.tag {
+  color:var(--green);
+  font-size:11px;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  border-top:1px solid #26313b;
+  font-size:12px;
+}
+
+@media(max-width:750px) {
+  .shop {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:500px) {
+  .shop {
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav">
+    <div class="logo">wni<span>SMP</span> SHOP</div>
+    <a href="index.html">← Kembali ke Beranda</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>🛒 WNI SMP SHOP</h1>
+    <p>Pilih rank favoritmu dan nikmati keuntungannya!</p>
+  </div>
+
+  <div class="shop" id="shop"></div>
+
+</div>
+
+<footer>
+  © 2026 WNI SMP — Minecraft Server
+</footer>
+
+<script>
+const nomorAdmin = "6285139661499";
+
+const ranks = [
+  ["VIP","5.000",["2 Home","300 Claim Block","Bonus $5.000","/hat","Kit mingguan"]],
+  ["ELITE","12.000",["3 Home","600 Claim Block","Bonus $15.000","/craft","Semua benefit VIP"]],
+  ["EPIC","25.000",["5 Home","1.000 Claim Block","Bonus $30.000","/ec","Semua benefit ELITE"]],
+  ["LEGEND","40.000",["7 Home","1.500 Claim Block","Bonus $50.000","/nick","Semua benefit EPIC"]],
+  ["MYTHIC","65.000",["10 Home","2.000 Claim Block","Bonus $80.000","/anvil","Semua benefit LEGEND"]],
+  ["DIVINE","85.000",["12 Home","2.250 Claim Block","Bonus $110.000","/ptime","Semua benefit MYTHIC"]],
+  ["IMMORTAL","100.000",["15 Home","2.500 Claim Block","Bonus $150.000","/back","Semua benefit DIVINE"]],
+  ["CELESTIAL","135.000",["20 Home","3.500 Claim Block","Bonus $210.000","/feed","Semua benefit IMMORTAL"]],
+  ["ETERNAL","175.000",["30 Home","5.000 Claim Block","Bonus $280.000","Fly Unlimited","Semua benefit CELESTIAL"]]
+];
+
+document.getElementById("shop").innerHTML =
+ranks.map((rank,i) => `
+  <div class="card">
+    <span class="tag">RANK ${i+1}</span>
+    <h2>${rank[0]}</h2>
+    <div class="price">Rp${rank[1]}</div>
+    <ul>
+      ${rank[2].map(item => `<li>${item}</li>`).join("")}
+    </ul>
+    <a class="buy"
+       href="https://wa.me/${nomorAdmin}?text=${encodeURIComponent("Halo Admin WNISMP, saya mau beli rank "+rank[0]+" seharga Rp"+rank[1]+". Nama Minecraft saya: ")}"
+       target="_blank">
+       BELI SEKARANG
+    </a>
+  </div>
+`).join("");
+</script>
+
+</body>
+</html>
+
